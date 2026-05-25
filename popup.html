@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntiTyposquat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 20px 16px 16px;
+      border-bottom: 1px solid #2a2a3e;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-text p {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .status-card {
+      background: #1e1e2e;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #2a2a3e;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
+    .status-dot.warning { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .status-dot.danger  { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+    .status-text { flex: 1; }
+    .status-text .label { font-weight: 600; font-size: 13px; }
+    .status-text .sub   { font-size: 11px; color: #888; margin-top: 1px; }
+
+    .current-site {
+      padding: 12px 16px;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .domain-box {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .domain-name {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #e0e0e0;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .badge.safe    { background: #14532d; color: #4ade80; }
+    .badge.warning { background: #78350f; color: #fbbf24; }
+    .badge.danger  { background: #7f1d1d; color: #f87171; }
+    .badge.unknown { background: #1e1e1e; color: #555; }
+
+    .api-section {
+      padding: 10px 16px;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .api-input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .api-input {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: #e0e0e0;
+      font-size: 11px;
+      font-family: 'SF Mono', monospace;
+      outline: none;
+    }
+
+    .api-input:focus { border-color: #f59e0b; }
+    .api-input::placeholder { color: #444; }
+
+    .btn {
+      background: #f59e0b;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn:hover { background: #fbbf24; }
+    .btn.saved { background: #22c55e; color: #fff; }
+
+    .history-section {
+      padding: 12px 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history-section::-webkit-scrollbar { width: 4px; }
+    .history-section::-webkit-scrollbar-track { background: transparent; }
+    .history-section::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+    .alert-item {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-left: 3px solid #f59e0b;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+    }
+
+    .alert-item.critical { border-left-color: #ef4444; }
+
+    .alert-domain {
+      font-family: 'SF Mono', monospace;
+      font-size: 12px;
+      color: #e0e0e0;
+      font-weight: 600;
+    }
+
+    .alert-meta {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .empty-history {
+      text-align: center;
+      color: #444;
+      padding: 20px 0;
+      font-size: 12px;
+    }
+
+    .footer {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    .footer-text { font-size: 11px; color: #444; }
+    .clear-btn {
+      font-size: 11px;
+      color: #666;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .clear-btn:hover { color: #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <h1>AntiTyposquat</h1>
+        <p>Protection against typosquatting</p>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-dot" id="status-dot"></div>
+      <div class="status-text">
+        <div class="label" id="status-label">Protection active</div>
+        <div class="sub" id="status-sub">Levenshtein + Google Safe Browsing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="api-section">
+    <div class="section-title">Google Safe Browsing API Key</div>
+    <div class="api-input-group">
+      <input type="password" class="api-input" id="gsb-key-input" placeholder="AIza..."/>
+      <button class="btn" id="save-gsb-btn">Save</button>
+    </div>
+  </div>
+
+  <div class="api-section">
+    <div class="section-title">VirusTotal API Key</div>
+    <div class="api-input-group">
+      <input type="password" class="api-input" id="vt-key-input" placeholder="0213..."/>
+      <button class="btn" id="save-vt-btn">Save</button>
+    </div>
+  </div>
+
+  <div class="current-site">
+    <div class="section-title">Current site</div>
+    <div class="domain-box">
+      <span class="domain-name" id="current-domain">—</span>
+      <span class="badge unknown" id="current-badge">—</span>
+    </div>
+  </div>
+
+
+  <div class="history-section">
+    <div class="section-title">Recent alerts</div>
+    <div id="history-list">
+      <div class="empty-history">No alerts so far ✅</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-text" id="alert-count">0 alert(s) detected</span>
+    <button class="clear-btn" id="clear-btn">Clear history</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
