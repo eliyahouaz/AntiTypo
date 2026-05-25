@@ -152,5 +152,5 @@ antityposquat/
 
 ## 👤 Author
 
-**Elie Azran** — Cybersecurity project  
+**Eliyahou Azran** — Cybersecurity project  
 Built as a practical demonstration of real-time threat detection at the browser level.
